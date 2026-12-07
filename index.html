@@ -6,7 +6,7 @@
 <title>SD Negeri Pelangi – Website Sekolah</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#17306b;--sky:#e8f2ff;--sun:#ffc83d;--leaf:#2fa36b;--ink:#1d2433;--mute:#5d6578;--line:#d9e2f2;--bg:#fbfcff}
+:root{--navy:#17306b;--sky:#e8f2ff;--sun:#ffc83d;--leaf:#2fa36b;--ink:#1d2433;--mute:#5d6578;--line:#d9e2f2;--bg:#fbfcff;--navy2:color-mix(in srgb,var(--navy) 62%,#000);--sun2:color-mix(in srgb,var(--sun) 80%,#000);--sun3:color-mix(in srgb,var(--sun) 62%,#000)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;font:16px/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -56,12 +56,12 @@ label{display:block;font-weight:700;font-size:.88rem;margin-top:10px}
 input,textarea,select{width:100%;padding:9px 11px;border:2px solid var(--line);border-radius:10px;font:inherit}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .msg{font-size:.88rem;color:var(--leaf);margin-top:8px;min-height:1.2em}
-.hide{display:none}
+.hide{display:none!important}
 footer{text-align:center;padding:18px;color:var(--mute);font-size:.88rem}
 @media(max-width:760px){.hero .wrap,.cwrap{grid-template-columns:1fr}.grades{grid-template-columns:repeat(3,1fr)}nav{margin-left:0}.bar{flex-wrap:wrap;padding:8px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.adminbar{background:#0d1b3d;color:#fff;font-size:.88rem}
+.adminbar{background:var(--navy2);color:#fff;font-size:.88rem}
 .adminbar .wrap{display:flex;align-items:center;gap:10px;min-height:40px}
 .adminbar span{margin-right:auto;opacity:.85}
 .adminbar .btn{padding:3px 14px;font-size:.84rem}
@@ -71,7 +71,7 @@ footer{text-align:center;padding:18px;color:var(--mute);font-size:.88rem}
 .drawer .panel{box-shadow:0 5px 0 var(--line),0 12px 20px rgba(23,48,107,.15)}
 /* 3D */
 .hero{perspective:1200px}
-.hero h1{text-shadow:1px 1px 0 var(--sun),2px 2px 0 var(--sun),3px 3px 0 #e0a500,4px 4px 0 #c18b00,6px 8px 10px rgba(23,48,107,.3)}
+.hero h1{text-shadow:1px 1px 0 var(--sun),2px 2px 0 var(--sun),3px 3px 0 var(--sun2),4px 4px 0 var(--sun3),6px 8px 10px rgba(23,48,107,.3)}
 .hero .photo,.news article,.grades div,.gal div{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;will-change:transform}
 .hero .photo{--ry:-10deg;--rx:5deg;box-shadow:10px 10px 0 var(--sun),18px 22px 28px rgba(23,48,107,.35)}
 .news article{box-shadow:3px 3px 0 #1e7d50,6px 6px 0 #17653f,10px 14px 22px rgba(23,48,107,.22)}
@@ -86,7 +86,7 @@ footer{text-align:center;padding:18px;color:var(--mute);font-size:.88rem}
 .coin img{object-fit:cover;background:var(--sun);backface-visibility:hidden}
 #coinF{transform:translateZ(8px)}
 #coinB{transform:rotateY(180deg) translateZ(8px)}
-.coin i{background:#e0a500;border-color:#b88400;transform:translateZ(var(--z))}
+.coin i{background:var(--sun2);border-color:var(--sun3);transform:translateZ(var(--z))}
 @keyframes flip{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
 .cimg{width:100%}
 @media(prefers-reduced-motion:reduce){.coin,.rv{animation:none;transition:none}.hero .photo,.news article,.grades div,.gal div{transition:none}}
@@ -111,13 +111,13 @@ footer{text-align:center;padding:18px;color:var(--mute);font-size:.88rem}
 .wafl{position:fixed;right:16px;bottom:16px;z-index:6;background:#25a35a;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #17703b,0 10px 18px rgba(0,0,0,.25)}
 #annAdm .pitem,#gl .pitem{align-items:center}
 @media(max-width:760px){.sam,.vm{grid-template-columns:1fr}}
-header.top{box-shadow:0 6px 0 #0d1b3d,0 12px 20px rgba(0,0,0,.3)}
+header.top{box-shadow:0 6px 0 var(--navy2),0 12px 20px rgba(0,0,0,.3)}
 .brand img{box-shadow:0 3px 0 rgba(0,0,0,.35)}
 nav a{background:rgba(255,255,255,.08);box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
 nav a:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-nav a.cta{box-shadow:0 3px 0 #c18b00}
-section h2{text-shadow:1px 1px 0 var(--sun),2px 2px 0 #e0a500,3px 3px 0 #c18b00,4px 6px 8px rgba(23,48,107,.25)}
-.contact h2{text-shadow:1px 1px 0 #0d1b3d,2px 2px 0 #0d1b3d,3px 5px 8px rgba(0,0,0,.45)}
+nav a.cta{box-shadow:0 3px 0 var(--sun3)}
+section h2{text-shadow:1px 1px 0 var(--sun),2px 2px 0 var(--sun2),3px 3px 0 var(--sun3),4px 6px 8px rgba(23,48,107,.25)}
+.contact h2{text-shadow:1px 1px 0 var(--navy2),2px 2px 0 var(--navy2),3px 5px 8px rgba(0,0,0,.45)}
 .panel{box-shadow:0 6px 0 var(--line),0 14px 22px rgba(23,48,107,.15)}
 .vm .panel,#stats div,.gu,.kimg,.cimg{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out}
 #stats div{padding:8px 18px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:0 5px 0 rgba(0,0,0,.4),0 12px 16px rgba(0,0,0,.25)}
@@ -127,6 +127,19 @@ footer{background:var(--navy);color:#cfd8ee;box-shadow:inset 0 6px 0 var(--sun)}
 .rv{opacity:0;transform:perspective(900px) rotateX(14deg) translateY(30px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 .rb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pform h3{margin:18px 0 0;padding-top:12px;border-top:2px dashed var(--line)}
+.pform h3:first-child{margin-top:0;border:0;padding:0}
+#docs{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:600}.chk input{width:auto;margin-top:5px}
+.vw{position:fixed;inset:0;z-index:20;background:rgba(13,27,61,.85);display:grid;place-items:center;padding:16px}
+.vw.hide{display:none}
+.vwin{background:#fff;border-radius:16px;padding:12px;max-width:min(900px,100%);max-height:100%;overflow:auto}
+.vwin img{max-width:100%;max-height:70vh;display:block;margin:8px auto}
+.vwin iframe{width:80vw;max-width:100%;height:70vh;border:0}
+@media(max-width:760px){#docs{grid-template-columns:1fr}}
+input[type=color]{padding:2px;height:42px}
+footer a{color:var(--sun)}
+#fx{margin-top:6px}
 </style>
 </head>
 <body>
@@ -196,6 +209,34 @@ footer{background:var(--navy);color:#cfd8ee;box-shadow:inset 0 6px 0 var(--sun)}
     <label for="af">Berkas PDF (maksimal 700 KB, opsional)</label><input id="af" type="file" accept="application/pdf">
     <div class="row"><button class="btn" id="addA">Terbitkan pengumuman</button></div><div id="annAdm"></div>
   </div>
+  <div class="panel hide" id="admin7">
+    <h3>Pengaturan aplikasi</h3>
+    <label for="sn">Warna utama</label><input id="sn" type="color">
+    <label for="sa">Warna aksen</label><input id="sa" type="color">
+    <div class="row"><button class="btn sm" id="sreset">Pakai warna awal</button></div>
+    <label>Tampilan</label>
+    <label class="chk"><input type="checkbox" id="stl"> Efek 3D miring saat disentuh</label>
+    <label class="chk"><input type="checkbox" id="sco"> Koin logo berputar</label>
+    <label class="chk"><input type="checkbox" id="swa"> Tombol WhatsApp melayang</label>
+    <label class="chk"><input type="checkbox" id="smp"> Peta di Kontak Kami</label>
+    <label>Bagian yang ditampilkan</label><div id="sect"></div>
+    <label>Urutan bagian (tombol panah)</label><div id="sord"></div>
+    <label>Teks menu dan judul bagian (kosongkan untuk teks awal)</label><div id="stxt"></div>
+    <label>Pendaftaran PPDB</label>
+    <label class="chk"><input type="checkbox" id="sp"> Pendaftaran dibuka</label>
+    <label for="sd">Batas akhir pendaftaran</label><input id="sd" type="date">
+    <label for="sm">Pesan saat pendaftaran ditutup</label><input id="sm" maxlength="160">
+    <label>Berkas persyaratan</label><div id="sdocs"></div>
+    <label>Identitas sekolah</label>
+    <input id="snp" placeholder="NPSN" maxlength="20"><input id="sak" placeholder="Akreditasi (misal A)" maxlength="20" style="margin-top:6px"><input id="sth" placeholder="Tahun ajaran (misal 2026/2027)" maxlength="20" style="margin-top:6px">
+    <input id="sfb" placeholder="Tautan Facebook (https://...)" style="margin-top:6px"><input id="sig" placeholder="Tautan Instagram (https://...)" style="margin-top:6px"><input id="syt" placeholder="Tautan YouTube (https://...)" style="margin-top:6px">
+    <label for="sft">Teks tambahan di footer</label><input id="sft" maxlength="160">
+    <div id="spwbox"><label for="spw">Kata sandi admin baru (mode demo)</label><input id="spw" type="password" autocomplete="new-password"></div>
+    <div class="row"><button class="btn alt" id="ss">Simpan pengaturan</button><button class="btn sm hide" id="sres">Kirim email ganti kata sandi</button></div>
+    <label>Cadangan data (teks dan pengaturan, tanpa foto)</label>
+    <div class="row"><button class="btn sm" id="bex">Unduh cadangan</button></div>
+    <label for="bim">Pulihkan dari berkas cadangan</label><input id="bim" type="file" accept="application/json">
+  </div>
   <div class="panel hide" id="admin3" style="grid-column:1/-1">
     <h3>Pendaftar PPDB</h3>
     <div id="plist"></div>
@@ -245,19 +286,28 @@ footer{background:var(--navy);color:#cfd8ee;box-shadow:inset 0 6px 0 var(--sun)}
 </div></section>
 
 <section id="ppdb"><div class="wrap">
-  <h2>Pendaftaran siswa baru</h2><p class="sub">Isi formulir ini. Panitia akan menghubungi orang tua lewat WhatsApp.</p>
+  <h2>Pendaftaran siswa baru</h2><p class="sub">Isi data dan unggah berkas persyaratan. Data hanya dilihat panitia, dan panitia menghubungi orang tua lewat WhatsApp.</p>
   <form id="pf" class="panel pform">
-    <div><label for="pn">Nama lengkap anak</label><input id="pn" required maxlength="80"></div>
-    <div><label for="pt">Tanggal lahir</label><input id="pt" type="date" required></div>
-    <div><label for="pg">Jenis kelamin</label><select id="pg" required><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div>
-    <div><label for="pk">Asal TK (jika ada)</label><input id="pk" maxlength="80"></div>
-    <div><label for="po">Nama orang tua atau wali</label><input id="po" required maxlength="80"></div>
-    <div><label for="ph">Nomor WhatsApp</label><input id="ph" type="tel" required maxlength="20"></div>
-    <div class="full"><label for="pa">Alamat</label><textarea id="pa" rows="2" required maxlength="200"></textarea></div>
+    <h3 class="full">Data anak</h3>
+    <div><label for="qn">Nama lengkap anak</label><input id="qn" required maxlength="80"></div><div><label for="qnik">NIK anak</label><input id="qnik" required inputmode="numeric" pattern="\d{16}" maxlength="16" title="16 digit angka"></div><div><label for="qkk">Nomor Kartu Keluarga</label><input id="qkk" required inputmode="numeric" pattern="\d{16}" maxlength="16" title="16 digit angka"></div><div><label for="qtm">Tempat lahir</label><input id="qtm" required maxlength="60"></div><div><label for="qtl">Tanggal lahir</label><input id="qtl" required type="date"></div><div><label for="qjk">Jenis kelamin</label><select id="qjk" required><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+    <div><label for="qag">Agama</label><select id="qag" required><option value="">Pilih</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select></div>
+    <div><label for="qak">Anak ke berapa</label><input id="qak" inputmode="numeric" maxlength="2"></div><div><label for="qtk">Asal TK atau PAUD (jika ada)</label><input id="qtk" maxlength="80"></div>
+    <div class="full"><label for="qal">Alamat lengkap (jalan, RT/RW, kelurahan)</label><textarea id="qal" rows="2" required maxlength="250"></textarea></div>
+    <h3 class="full">Data ayah</h3>
+    <div><label for="qa">Nama ayah</label><input id="qa" required maxlength="80"></div><div><label for="qan">NIK ayah</label><input id="qan" required inputmode="numeric" pattern="\d{16}" maxlength="16" title="16 digit angka"></div><div><label for="qaj">Pekerjaan ayah</label><input id="qaj" maxlength="60"></div>
+    <h3 class="full">Data ibu</h3>
+    <div><label for="qi">Nama ibu</label><input id="qi" required maxlength="80"></div><div><label for="qin">NIK ibu</label><input id="qin" required inputmode="numeric" pattern="\d{16}" maxlength="16" title="16 digit angka"></div><div><label for="qij">Pekerjaan ibu</label><input id="qij" maxlength="60"></div>
+    <h3 class="full">Kontak</h3>
+    <div><label for="qhp">Nomor WhatsApp</label><input id="qhp" required type="tel" maxlength="20"></div><div><label for="qem">Email (jika ada)</label><input id="qem" type="email" maxlength="80"></div>
+    <h3 class="full">Berkas</h3>
+    <p class="full sub" style="margin:0">Unggah foto atau scan yang jelas dan terbaca. Format foto atau PDF (PDF maksimal 700 KB).</p>
+    <div class="full" id="docs"></div>
     <input id="hp2" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="full row"><button class="btn alt" type="submit">Kirim pendaftaran</button></div>
+    <div class="full"><label class="chk"><input type="checkbox" id="qok" required> Saya menyatakan data dan berkas ini benar, dan setuju datanya dipakai panitia hanya untuk keperluan pendaftaran.</label></div>
+    <div class="full row"><button class="btn alt" type="submit" id="psend">Kirim pendaftaran</button></div>
     <div class="full msg" id="pmsg"></div>
   </form>
+  <div class="panel hide" id="pclosed"></div>
 </div></section>
 
 <section id="agenda"><div class="wrap agenda">
@@ -275,12 +325,14 @@ footer{background:var(--navy);color:#cfd8ee;box-shadow:inset 0 6px 0 var(--sun)}
   <div><img class="cimg hide" id="cimg" alt="Foto gedung sekolah"><iframe class="map" id="map" title="Peta lokasi sekolah" loading="lazy"></iframe></div>
 </div></section>
 
+<div class="vw hide" id="vw" role="dialog" aria-label="Pratinjau berkas"><div class="vwin"><button class="btn sm" id="vx">Tutup</button><div id="vb"></div></div></div>
 <a class="wafl hide" id="wafl" target="_blank" rel="noopener">WhatsApp</a>
-<footer><span id="ft2"></span></footer>
+<footer><span id="ft2"></span><div id="fx"></div></footer>
 
+<script src="config.js"></script>
 <script type="module">
-// Isi data Firebase Anda di sini (lihat README). Jika kosong, situs berjalan dalam mode demo di peramban.
-var FIREBASE_CONFIG = {apiKey:"", authDomain:"", projectId:"", appId:""};
+// Konfigurasi Firebase diisi di berkas config.js. Jika kosong, situs berjalan dalam mode demo di peramban.
+var FIREBASE_CONFIG = window.FIREBASE_CONFIG || {apiKey:""};
 var CLOUD = !!FIREBASE_CONFIG.apiKey, fb = {};
 if (CLOUD) {
   var V = "https://www.gstatic.com/firebasejs/10.12.2/";
@@ -341,9 +393,9 @@ function render(){
   $("ft2").textContent="© "+new Date().getFullYear()+" "+D.name+".";
   renderMore();ui();
 }
-function ui(){["admin","admin2","admin3","admin4","admin5","admin6"].forEach(function(i){$(i).classList.toggle("hide",!isAdmin)});
+function ui(){["admin","admin2","admin3","admin4","admin5","admin6","admin7"].forEach(function(i){$(i).classList.toggle("hide",!isAdmin)});
   $("adm").textContent=isAdmin?($("drawer").classList.contains("open")?"Tutup panel":"Buka panel"):"Masuk admin"}
-function fill(){fillX();["n:name","h:title","t:text","a:address","p:phone","e:email","j:hours"].forEach(function(p){var k=p.split(":");$("f"+k[0]).value=D[k[1]]})}
+function fill(){fillX();fillS();["n:name","h:title","t:text","a:address","p:phone","e:email","j:hours"].forEach(function(p){var k=p.split(":");$("f"+k[0]).value=D[k[1]]})}
 function shrink(file,cb,mx){
   var r=new FileReader();
   r.onload=function(){var im=new Image();im.onload=function(){
@@ -368,7 +420,7 @@ $("adm").addEventListener("click",function(){
 function enter(){isAdmin=true;$("drawer").classList.add("open");$("login").classList.add("hide");$("pw").value="";$("lmsg").textContent="";fill();render();pLoad()}
 $("goLogin").addEventListener("click",function(){
   if(CLOUD)fb.Au.signInWithEmailAndPassword(fb.auth,$("em").value,$("pw").value).then(enter).catch(function(){$("lmsg").textContent="Email atau kata sandi salah."});
-  else if($("pw").value===ADMIN_PASSWORD)enter();
+  else if($("pw").value===((D.set&&D.set.pw)||ADMIN_PASSWORD))enter();
   else $("lmsg").textContent="Kata sandi salah. Coba lagi."});
 $("out").addEventListener("click",function(){if(CLOUD)fb.Au.signOut(fb.auth);isAdmin=false;$("drawer").classList.remove("open");render()});
 $("saveC").addEventListener("click",function(){
@@ -382,7 +434,7 @@ $("delN").addEventListener("click",function(){D.news.shift();if(save()){render()
 $("rst").addEventListener("click",function(){if(confirm("Semua perubahan akan dihapus. Lanjutkan?")){try{localStorage.removeItem(KEY)}catch(e){}load();fill();render();say("Data awal dikembalikan.")}});
 var TS=".news article,.grades div,.gal div,.hero .photo,.vm .panel,#stats div,.gu,.kimg,.cimg";
 document.addEventListener("pointermove",function(e){
-  var t=e.target.closest&&e.target.closest(TS);if(!t||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var t=e.target.closest&&e.target.closest(TS);if(!t||(D.set&&D.set.tilt===false)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   var r=t.getBoundingClientRect();
   t.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*16)+"deg");
   t.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5)*16)+"deg")});
@@ -401,7 +453,7 @@ function showK(){
   fixR();var key=selK+selR;
   $("kd").innerHTML='<div class="rb">'+["A","B","C"].map(function(r){return '<button class="btn sm'+(r===selR?"":" alt")+'" data-r="'+r+'">Rombel '+selK+r+"</button>"}).join("")+"</div><h3>Jadwal kelas "+key+"</h3><p>Wali kelas: "+esc(D.wali[key]||"-")+"</p><ul>"+li(lines(D.jadwal[key]||DJ))+"</ul>"}
 function renderMore(){
-  fixR();
+  fixR();fixS();
   $("stats").innerHTML=[["siswa","Siswa"],["guru","Guru"],["prestasi","Prestasi"]].map(function(k){return "<div><b>"+esc(D.stat[k[0]])+"</b>"+k[1]+"</div>"}).join("");
   $("sam").textContent=D.sambutan;$("kn").textContent=D.kepsek;$("visi").textContent=D.visi;bg($("kimg"),D.kfoto);
   $("misi").innerHTML=li(lines(D.misi));$("pres").innerHTML=li(lines(D.prestasi));
@@ -415,9 +467,10 @@ function renderMore(){
   var ls=$("logo").getAttribute("src");
   if($("coinF").getAttribute("src")!==ls){$("coinF").src=ls;$("coinB").src=ls}
   var w=String(D.wa||"").replace(/\D/g,""),h="https://wa.me/"+w+"?text="+encodeURIComponent("Halo, saya ingin bertanya tentang "+D.name);
-  ["wab","wafl"].forEach(function(i){$(i).classList.toggle("hide",!w);$(i).href=h});
+  ["wab","wafl"].forEach(function(i){$(i).classList.toggle("hide",!w||(i==="wafl"&&!D.set.wafl));$(i).href=h});
   var u="https://maps.google.com/maps?q="+encodeURIComponent(D.mapq||D.address)+"&output=embed";
   if($("map").getAttribute("src")!==u)$("map").setAttribute("src",u);
+  applyS();
 }
 var XM={xv:"visi",xm:"misi",xs:"sambutan",xk:"kepsek",xr:"prestasi",xw:"wa",xp:"mapq"};
 function kSel(){fixR();var k=$("ck").value;$("cw").value=D.wali[k]||"";$("cj").value=D.jadwal[k]||DJ}
@@ -459,30 +512,141 @@ $("annAdm").addEventListener("click",function(e){
 $("annList").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   getFile(b.dataset.f).then(function(u){var a=document.createElement("a");a.href=u;a.download=b.dataset.n;a.click()}).catch(function(){alert("Berkas tidak dapat dibuka.")})});
+
+var DSET={tilt:true,coin:true,wafl:true,map:true,ppdb:true,deadline:"",closedMsg:"Pendaftaran sedang ditutup. Pantau pengumuman untuk jadwal berikutnya.",hide:{},docs:{},txt:{},order:["berita","profil","kelas","agenda","ppdb","galeri"],closeAtMs:0,navy:"",sun:"",npsn:"",akred:"",tahun:"",fb:"",ig:"",yt:"",foot:"",pw:""};
+var SECS=["berita","profil","kelas","agenda","ppdb","galeri"],SECN={berita:"Berita",profil:"Profil",kelas:"Kelas",agenda:"Agenda",ppdb:"PPDB",galeri:"Galeri"};
+var IMGK=["logo","hero","cimg","gallery","kfoto","files"];
+var MENUK=["beranda","berita","profil","kelas","agenda","ppdb","galeri","kontak"],SECT=["berita","profil","kelas","agenda","ppdb","galeri","kontak"],TXT0={},ordW=[];
+function tEl(c){return c.charAt(0)==="n"?document.querySelector('nav a[href="#'+c.slice(2)+'"]'):document.querySelector("#"+c.slice(2)+" h2")}
+function cap(){MENUK.map(function(k){return "n_"+k}).concat(SECT.map(function(k){return "t_"+k})).forEach(function(c){if(!(c in TXT0)){var e=tEl(c);if(e)TXT0[c]=e.textContent}})}
+function ordR(){$("sord").innerHTML=ordW.map(function(k,i){return '<div class="pitem"><span>'+(i+1)+". "+esc(SECN[k])+'</span><span class="row" style="margin:0"><button class="btn sm" data-o="'+i+'" data-d="-1" aria-label="Naik">▲</button><button class="btn sm" data-o="'+i+'" data-d="1" aria-label="Turun">▼</button></span></div>'}).join("")}
+$("sord").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.o,j=i+ +b.dataset.d;if(j<0||j>=ordW.length)return;var t=ordW[i];ordW[i]=ordW[j];ordW[j]=t;ordR()});
+function fixS(){D.set=Object.assign({},JSON.parse(JSON.stringify(DSET)),D.set||{});D.set.hide=D.set.hide||{};D.set.docs=D.set.docs||{};
+  if(!D.set.txt||typeof D.set.txt!=="object")D.set.txt={};
+  if(!Array.isArray(D.set.order)||SECS.some(function(k){return D.set.order.indexOf(k)<0}))D.set.order=SECS.slice()}
+function ppdbClosed(){var S=D.set;return S.ppdb===false||!!(S.deadline&&new Date().toLocaleDateString("sv-SE")>S.deadline)}
+function applyS(){
+  fixS();cap();var S=D.set,r=document.documentElement.style;
+  ["navy","sun"].forEach(function(k){if(S[k])r.setProperty("--"+k,S[k]);else r.removeProperty("--"+k)});
+  document.querySelector(".coinwrap").classList.toggle("hide",!S.coin);
+  $("map").classList.toggle("hide",!S.map);
+  SECS.forEach(function(k){var off=!!S.hide[k],a=document.querySelector('nav a[href="#'+k+'"]');$(k).classList.toggle("hide",off);if(a)a.classList.toggle("hide",off)});
+  var cl=ppdbClosed();$("pf").classList.toggle("hide",cl);$("pclosed").classList.toggle("hide",!cl);$("pclosed").textContent=S.closedMsg||"";
+  Object.keys(TXT0).forEach(function(c){var e=tEl(c);if(e)e.textContent=S.txt[c]||TXT0[c]});
+  var cur=[].map.call(document.querySelectorAll("body>section"),function(x){return x.id}).filter(function(i){return SECS.indexOf(i)>=0}).join();
+  if(cur!==S.order.join()){var kt=$("kontak"),nv=document.querySelector("nav"),kl=nv.querySelector('a[href="#kontak"]');
+    S.order.forEach(function(k){kt.parentNode.insertBefore($(k),kt);var a=nv.querySelector('a[href="#'+k+'"]');if(a)nv.insertBefore(a,kl)})}
+  var n=0;S.order.forEach(function(k){$(k).style.background=(!S.hide[k]&&(n++%2))?"var(--sky)":""});
+  buildDocs();
+  var L=[["fb","Facebook"],["ig","Instagram"],["yt","YouTube"]].filter(function(p){return /^https?:\/\//.test(S[p[0]]||"")}).map(function(p){return '<a href="'+esc(S[p[0]])+'" target="_blank" rel="noopener">'+p[1]+"</a>"}).join(" · ");
+  var info=[S.npsn&&"NPSN "+S.npsn,S.akred&&"Akreditasi "+S.akred,S.tahun&&"Tahun ajaran "+S.tahun].filter(Boolean).map(esc).join(" · ");
+  $("fx").innerHTML=[info,esc(S.foot||""),L].filter(Boolean).join("<br>")}
+function fillS(){
+  fixS();cap();var S=D.set;
+  ordW=S.order.slice();ordR();
+  $("stxt").innerHTML=MENUK.map(function(k){return '<input id="n_'+k+'" maxlength="30" placeholder="Menu: '+esc(TXT0["n_"+k]||"")+'" value="'+esc(S.txt["n_"+k]||"")+'" style="margin-top:6px">'}).join("")+SECT.map(function(k){return '<input id="t_'+k+'" maxlength="60" placeholder="Judul: '+esc(TXT0["t_"+k]||"")+'" value="'+esc(S.txt["t_"+k]||"")+'" style="margin-top:6px">'}).join("");
+  $("sn").value=S.navy||"#17306b";$("sa").value=S.sun||"#ffc83d";
+  [["stl","tilt"],["sco","coin"],["swa","wafl"],["smp","map"],["sp","ppdb"]].forEach(function(p){$(p[0]).checked=S[p[1]]!==false});
+  $("sd").value=S.deadline||"";$("sm").value=S.closedMsg||"";
+  $("sect").innerHTML=SECS.map(function(k){return '<label class="chk"><input type="checkbox" id="h_'+k+'"'+(S.hide[k]?"":" checked")+"> "+SECN[k]+"</label>"}).join("");
+  $("sdocs").innerHTML=DOCS.map(function(d){var m=docMode(d);return '<label for="m_'+d[0]+'">'+d[1]+'</label><select id="m_'+d[0]+'">'+["wajib","opsional","tidak"].map(function(o){return "<option"+(o===m?" selected":"")+">"+o+"</option>"}).join("")+"</select>"}).join("");
+  [["snp","npsn"],["sak","akred"],["sth","tahun"],["sfb","fb"],["sig","ig"],["syt","yt"],["sft","foot"]].forEach(function(p){$(p[0]).value=S[p[1]]||""})}
+$("ss").addEventListener("click",function(){
+  fixS();var S=D.set;S.navy=$("sn").value;S.sun=$("sa").value;
+  [["stl","tilt"],["sco","coin"],["swa","wafl"],["smp","map"],["sp","ppdb"]].forEach(function(p){S[p[1]]=$(p[0]).checked});
+  S.deadline=$("sd").value;S.closedMsg=$("sm").value;
+  S.closeAtMs=S.deadline?new Date(S.deadline+"T23:59:59").getTime():0;
+  S.order=ordW.slice();S.txt={};
+  MENUK.forEach(function(k){var v=$("n_"+k).value.trim();if(v)S.txt["n_"+k]=v});
+  SECT.forEach(function(k){var v=$("t_"+k).value.trim();if(v)S.txt["t_"+k]=v});
+  SECS.forEach(function(k){S.hide[k]=!$("h_"+k).checked});
+  DOCS.forEach(function(d){S.docs[d[0]]=$("m_"+d[0]).value});
+  [["snp","npsn"],["sak","akred"],["sth","tahun"],["sfb","fb"],["sig","ig"],["syt","yt"],["sft","foot"]].forEach(function(p){S[p[1]]=$(p[0]).value.trim()});
+  if(!CLOUD&&$("spw").value)S.pw=$("spw").value;
+  if(save()){$("spw").value="";render();say("Pengaturan tersimpan.")}});
+$("sreset").addEventListener("click",function(){fixS();D.set.navy="";D.set.sun="";if(save()){fillS();render();say("Warna dikembalikan.")}});
+$("sres").addEventListener("click",function(){var u=fb.auth.currentUser;if(!u)return;fb.Au.sendPasswordResetEmail(fb.auth,u.email).then(function(){say("Email ganti kata sandi dikirim ke "+u.email+".")}).catch(function(){say("Gagal mengirim email.")})});
+$("bex").addEventListener("click",function(){
+  var c=Object.assign({},D);IMGK.forEach(function(k){delete c[k]});c.set=Object.assign({},D.set);delete c.set.pw;
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:"application/json"}));a.download="cadangan-website-sekolah.json";a.click()});
+$("bim").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;var fr=new FileReader();
+  fr.onload=function(){try{
+    var o=JSON.parse(fr.result);if(!o||typeof o!=="object"||Array.isArray(o))throw 0;
+    var ks=Object.keys(DEF).filter(function(k){return IMGK.indexOf(k)<0}).map(function(k){return [k,DEF[k]]}).concat([["set",DSET]]);
+    ks.forEach(function(p){if(p[0] in o&&typeof o[p[0]]===typeof p[1]&&Array.isArray(o[p[0]])===Array.isArray(p[1]))D[p[0]]=o[p[0]]});
+    fixS();if(!CLOUD&&o.set)D.set.pw=(D.set&&D.set.pw)||"";
+    if(save()){render();fill();say("Cadangan dipulihkan.")}}catch(x){say("Berkas cadangan tidak valid.")}};
+  fr.readAsText(f);e.target.value=""});
 var PK="sd-pelangi-ppdb",P=[];
+var FK="sd-pelangi-ppdbfiles";
+var DOCS=[["kk","Kartu Keluarga",1],["ktpa","KTP ayah",1],["ktpi","KTP ibu",1],["kia","KIA anak (jika sudah punya)",0],["akta","Akta kelahiran anak",1],["foto","Pas foto anak 3x4",1],["tk","Surat keterangan lulus TK atau PAUD",0],["kip","KIP atau KKS (jika ada)",0]];
+var docSig="";
+function docMode(d){return D.set.docs[d[0]]||(d[2]?"wajib":"opsional")}
+function buildDocs(){
+  var act=DOCS.filter(function(d){return docMode(d)!=="tidak"}),sig=act.map(function(d){return d[0]+docMode(d)}).join();
+  if(sig===docSig)return;docSig=sig;
+  $("docs").innerHTML=act.map(function(d){var w=docMode(d)==="wajib";return '<div><label for="d_'+d[0]+'">'+d[1]+(w?"":" (opsional)")+'</label><input id="d_'+d[0]+'" type="file" accept="image/*,application/pdf"'+(w?" required":"")+"></div>"}).join("")}
+function readDoc(f){return new Promise(function(res,rej){
+  if(f.type==="application/pdf"){if(f.size>700000)return rej("Berkas "+f.name+" lebih dari 700 KB.");var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)}
+  else if(f.type.indexOf("image/")===0)shrink(f,res,1100);
+  else rej("Berkas "+f.name+" harus berupa foto atau PDF.")})}
+function putFile(n,src){
+  if(CLOUD)return fb.St.addDoc(fb.St.collection(fb.db,"ppdb_files"),{src:src,n:n,t:Date.now()}).then(function(d){return d.id});
+  return new Promise(function(res,rej){try{var m=JSON.parse(localStorage.getItem(FK)||"{}"),id="b"+Date.now()+n.replace(/\W/g,"");m[id]=src;localStorage.setItem(FK,JSON.stringify(m));res(id)}catch(e){rej("Penyimpanan peramban penuh (mode demo). Gunakan mode Firebase.")}})}
+function getPF(id){
+  if(CLOUD)return fb.St.getDoc(fb.St.doc(fb.db,"ppdb_files",id)).then(function(d){return d.data().src});
+  try{return Promise.resolve(JSON.parse(localStorage.getItem(FK)||"{}")[id])}catch(e){return Promise.reject()}}
+function delPF(id){
+  if(CLOUD)fb.St.deleteDoc(fb.St.doc(fb.db,"ppdb_files",id)).catch(function(){});
+  else try{var m=JSON.parse(localStorage.getItem(FK)||"{}");delete m[id];localStorage.setItem(FK,JSON.stringify(m))}catch(e){}}
+function viewDoc(id,n){
+  $("vb").textContent="Memuat...";$("vw").classList.remove("hide");
+  getPF(id).then(function(src){return fetch(src)}).then(function(r){return r.blob()}).then(function(b){
+    var u=URL.createObjectURL(b);
+    $("vb").innerHTML=(b.type.indexOf("image/")===0?'<img src="'+u+'" alt="'+esc(n)+'">':'<iframe src="'+u+'" title="'+esc(n)+'"></iframe>')+'<p><a class="btn sm" href="'+u+'" download="'+esc(n)+'">Unduh</a></p>'
+  }).catch(function(){$("vb").textContent="Berkas tidak dapat dibuka."})}
+$("vx").addEventListener("click",function(){$("vw").classList.add("hide");$("vb").innerHTML=""});
 function pRender(){
   P.sort(function(a,b){return b.t-a.t});
-  $("plist").innerHTML=P.length?P.map(function(r){var i=esc(r.id);return '<div class="pitem"><div><b>'+esc(r.nama)+'</b> ('+esc(r.jk)+', lahir '+esc(r.lahir)+')<br>Orang tua: '+esc(r.ortu)+'. WA: '+esc(r.hp)+'<br>'+esc(r.alamat)+(r.tk?'. Asal TK: '+esc(r.tk):'')+'<br><em>Status: '+esc(r.status||"baru")+'</em></div><div class="row"><button class="btn sm" data-i="'+i+'" data-a="diterima">Terima</button><button class="btn sm alt" data-i="'+i+'" data-a="ditolak">Tolak</button><button class="btn sm" data-i="'+i+'" data-a="hapus">Hapus</button></div></div>'}).join(""):"<p>Belum ada pendaftar.</p>"}
+  $("plist").innerHTML=P.length?P.map(function(r){
+    var i=esc(r.id),ch=DOCS.filter(function(d){return r.berkas&&r.berkas[d[0]]}).map(function(d){return '<button class="btn sm alt" data-v="'+esc(r.berkas[d[0]])+'" data-n="'+esc(d[1])+'">'+esc(d[1].split(" (")[0])+"</button>"}).join("");
+    return '<div class="pitem"><div><b>'+esc(r.nama)+"</b> ("+esc(r.jk)+", "+esc(r.tmp||"")+" "+esc(r.lahir)+")<br>NIK: "+esc(r.nik||"-")+". KK: "+esc(r.kk||"-")+"<br>Orang tua: "+esc(r.ortu)+". WA: "+esc(r.hp)+"<br>"+esc(r.alamat)+(r.tk?". Asal TK: "+esc(r.tk):"")+"<br><em>Status: "+esc(r.status||"baru")+"</em>"+(ch?'<div class="row">'+ch+"</div>":"")+'</div><div class="row"><button class="btn sm" data-i="'+i+'" data-a="diterima">Terima</button><button class="btn sm alt" data-i="'+i+'" data-a="ditolak">Tolak</button><button class="btn sm" data-i="'+i+'" data-a="hapus">Hapus</button></div></div>'}).join(""):"<p>Belum ada pendaftar.</p>"}
 function pLoad(){
   if(CLOUD){fb.St.getDocs(fb.St.collection(fb.db,"ppdb")).then(function(q){P=q.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})});pRender()}).catch(function(){$("pmsg2").textContent="Gagal memuat pendaftar."})}
   else{try{P=JSON.parse(localStorage.getItem(PK)||"[]")}catch(e){P=[]}pRender()}}
 function pSave(){if(!CLOUD)try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
 $("pre").addEventListener("click",pLoad);
 $("plist").addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;var id=b.dataset.i,a=b.dataset.a,r=P.find(function(x){return x.id===id});if(!r)return;
-  if(a==="hapus"){if(!confirm("Hapus data pendaftar ini?"))return;P=P.filter(function(x){return x.id!==id});
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v){viewDoc(b.dataset.v,b.dataset.n);return}
+  var id=b.dataset.i,a=b.dataset.a,r=P.find(function(x){return x.id===id});if(!r)return;
+  if(a==="hapus"){if(!confirm("Hapus data dan semua berkas pendaftar ini?"))return;
+    Object.keys(r.berkas||{}).forEach(function(k){delPF(r.berkas[k])});
+    P=P.filter(function(x){return x.id!==id});
     if(CLOUD)fb.St.deleteDoc(fb.St.doc(fb.db,"ppdb",id)).catch(fail)}
   else{r.status=a;if(CLOUD)fb.St.updateDoc(fb.St.doc(fb.db,"ppdb",id),{status:a}).catch(fail)}
   pSave();pRender()});
 $("pf").addEventListener("submit",function(e){
   e.preventDefault();if($("hp2").value)return;
-  var r={nama:$("pn").value.trim(),lahir:$("pt").value,jk:$("pg").value,ortu:$("po").value.trim(),hp:$("ph").value.trim(),alamat:$("pa").value.trim(),tk:$("pk").value.trim(),status:"baru",t:Date.now()};
-  function ok(){$("pf").reset();$("pmsg").textContent="Pendaftaran terkirim. Panitia akan menghubungi Anda lewat WhatsApp."}
-  if(CLOUD)fb.St.addDoc(fb.St.collection(fb.db,"ppdb"),r).then(ok).catch(function(){$("pmsg").textContent="Gagal mengirim. Coba lagi sebentar lagi."});
-  else{var a;try{a=JSON.parse(localStorage.getItem(PK)||"[]")}catch(x){a=[]}r.id="p"+Date.now();a.push(r);try{localStorage.setItem(PK,JSON.stringify(a))}catch(x){}ok()}});
+  if(ppdbClosed()){$("pmsg").textContent="Pendaftaran sedang ditutup.";return}
+  function g(i){return $(i).value.trim()}
+  var btn=$("psend"),msg=$("pmsg");
+  var r={nama:g("qn"),nik:g("qnik"),kk:g("qkk"),tmp:g("qtm"),lahir:g("qtl"),jk:$("qjk").value,agama:$("qag").value,anak:g("qak"),alamat:g("qal"),tk:g("qtk"),
+    ayah:g("qa"),ayahNik:g("qan"),ayahJob:g("qaj"),ibu:g("qi"),ibuNik:g("qin"),ibuJob:g("qij"),hp:g("qhp"),email:g("qem"),status:"baru",t:Date.now(),berkas:{}};
+  r.ortu=[r.ayah,r.ibu].filter(Boolean).join(" / ");
+  btn.disabled=true;msg.textContent="Mengunggah berkas, mohon tunggu...";
+  var jobs=[];
+  DOCS.forEach(function(d){var el=$("d_"+d[0]),f=el&&el.files[0];if(f)jobs.push(readDoc(f).then(function(src){return putFile(d[1],src)}).then(function(id){r.berkas[d[0]]=id}))});
+  Promise.all(jobs).then(function(){
+    if(CLOUD)return fb.St.addDoc(fb.St.collection(fb.db,"ppdb"),r);
+    var a=JSON.parse(localStorage.getItem(PK)||"[]");r.id="p"+Date.now();a.push(r);localStorage.setItem(PK,JSON.stringify(a))
+  }).then(function(){$("pf").reset();msg.textContent="Pendaftaran terkirim. Panitia akan menghubungi Anda lewat WhatsApp."})
+  .catch(function(er){msg.textContent=typeof er==="string"?er:"Gagal mengirim. Periksa koneksi lalu coba lagi."})
+  .then(function(){btn.disabled=false})});
 $("csv").addEventListener("click",function(){
-  var h=["nama","lahir","jk","ortu","hp","alamat","tk","status"];
-  function q(v){v=String(v||"");if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+  var h=["nama","nik","kk","tmp","lahir","jk","agama","anak","alamat","tk","ayah","ayahNik","ayahJob","ibu","ibuNik","ibuJob","hp","email","status"];
+  function q(v){v=String(v||"");if(/^\d{6,}$/.test(v))return '="'+v+'"';if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
   var c=[h.join(",")].concat(P.map(function(r){return h.map(function(k){return q(r[k])}).join(",")})).join("\n");
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+c],{type:"text/csv"}));a.download="pendaftar-ppdb.csv";a.click()});
 async function loadCloud(){
@@ -496,6 +660,8 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.06});
   document.querySelectorAll("section>.wrap,.statband>.wrap").forEach(function(el){el.classList.add("rv");io.observe(el)})}
 if(!CLOUD){$("em").classList.add("hide");$("eml").classList.add("hide")}
+else $("spwbox").classList.add("hide");
+if(CLOUD)$("sres").classList.remove("hide");
 else{$("rst").classList.add("hide");fb.Au.onAuthStateChanged(fb.auth,function(u){if(u&&!isAdmin){isAdmin=true;fill();render();pLoad()}})}
 load();render();if(CLOUD)loadCloud();
 </script>
