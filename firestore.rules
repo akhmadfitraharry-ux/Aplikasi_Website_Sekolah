@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ganti dengan email akun admin Anda.
+    function isAdmin() { return request.auth != null && request.auth.token.email == "akhmadfitraharry9@gmail.com"; }
+
+    // PPDB dianggap buka jika pengaturan belum ada, atau jika admin membukanya
+    // dan batas akhir (closeAtMs, dalam milidetik) belum lewat.
+    function site() { return get(/databases/$(database)/documents/site/data); }
+    function ppdbOpen() {
+      return !exists(/databases/$(database)/documents/site/data)
+        || !('set' in site().data)
+        || (site().data.set.get('ppdb', true) != false
+            && (site().data.set.get('closeAtMs', 0) == 0
+                || request.time.toMillis() <= site().data.set.get('closeAtMs', 0)));
+    }
+
+    match /site/{d}  { allow read: if true; allow write: if isAdmin(); }
+    match /media/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /files/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /ppdb_files/{d} {
+      allow create: if ppdbOpen()
+        && request.resource.data.keys().hasOnly(['src','n','t'])
+        && request.resource.data.src is string && request.resource.data.src.size() < 950000;
+      allow read, delete: if isAdmin();
+    }
+    match /ppdb/{d} {
+      allow create: if ppdbOpen()
+        && request.resource.data.status == "baru"
+        && request.resource.data.nama is string && request.resource.data.nama.size() < 100
+        && request.resource.data.ortu is string && request.resource.data.hp is string
+        && request.resource.data.alamat is string && request.resource.data.alamat.size() < 300;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
